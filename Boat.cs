@@ -1,0 +1,13 @@
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class Boat : MonoBehaviour
+{
+    public Collider2D boat;
+    public string nam;
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        SceneManager.LoadScene(nam);
+    }
+}

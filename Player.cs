@@ -1,0 +1,62 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class Player : MonoBehaviour
+{
+    
+    public float knockbackforce = 5f;
+    public bool isanim=false;
+    public float speed = 5f;
+    public Rigidbody2D rb;
+    public Animator anim;
+    public int facingdirection = 1;
+
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        anim = GetComponent<Animator>();
+    }
+
+    // Update is called once per frame
+    void FixedUpdate()
+    {
+        isanim = false;
+        if (Input.GetKey(KeyCode.X))
+        {
+            isanim = true;
+            Playanim();
+        }
+        float horizontal = Input.GetAxis("Horizontal");
+        float vertical = Input.GetAxis("Vertical");
+
+        if(horizontal>0 && transform.localScale.x<0 ||
+            horizontal<0 && transform.localScale.x > 0)
+        {
+            facingdirection *= 1;
+            transform.localScale = new Vector3(transform.localScale.x * -1, transform.localScale.y, transform.localScale.z);
+            
+        }
+        anim.SetFloat("horizontal", Mathf.Abs(horizontal));
+        anim.SetFloat("vertical", Mathf.Abs(vertical));
+        rb.linearVelocity = new Vector2(horizontal, vertical)*speed;
+
+    }
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Enemy"))
+        {
+            Vector2 direction = (transform.position - collision.transform.position).normalized;
+            rb.linearVelocity = Vector2.zero;
+            rb.AddForce(direction * knockbackforce, ForceMode2D.Impulse);
+        }
+    }
+    private void Playanim()
+    {
+            if(isanim )
+            anim.SetFloat("att",1);
+        
+    }
+}
