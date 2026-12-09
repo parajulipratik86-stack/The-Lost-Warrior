@@ -6,19 +6,18 @@ public class Enemy_combact : MonoBehaviour
     public Transform attackpoint;
     public float weaponrange;
     public LayerMask playerLayer;
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        
-        Attack();
-       
-    }
+    public float knockbackforce = 2f;
+
+    
     void Attack()
     {
         Collider2D[] hits = Physics2D.OverlapCircleAll(attackpoint.position, weaponrange, playerLayer);
         if (hits.Length > 0)
         {
             hits[0].GetComponent<PlayerHealth>().ChangeHealth(-damage);
+            hits[0].GetComponent<Player>().Knockback(transform,knockbackforce);
+
         }
-        
+
     }
 }

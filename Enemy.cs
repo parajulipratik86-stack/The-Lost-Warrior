@@ -10,6 +10,10 @@ public class Enemy : MonoBehaviour
     public float speed = 5f;
     public float range = 1.2f;
     private float attacktimer;
+    public float detectrange=5f;
+    public Transform detectionPoint;
+    public LayerMask playerLayer;
+
     private int facingint=1;
     public Animator anim;
     
@@ -29,30 +33,29 @@ public class Enemy : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (attacktimer > 0)
+        if (enemystate != EnemyState.Knockback)
         {
-            attacktimer -= Time.deltaTime;
-        }
-        if (enemystate==EnemyState.Chasing)
-        {
-            Chase();
-        }
+            CheckForPlayer();
+            if (attacktimer > 0)
+            {
+                attacktimer -= Time.deltaTime;
+            }
+            if (enemystate == EnemyState.Chasing)
+            {
+                Chase();
+            }
 
-        else if(enemystate == EnemyState.Attacking)
-        {
-            rb.linearVelocity = Vector2.zero;
+            else if (enemystate == EnemyState.Attacking)
+            {
+                rb.linearVelocity = Vector2.zero;
+            }
         }
     }
 
     void Chase()
     {
-        if (Vector2.Distance(transform.position, player.transform.position) <= range && attacktimer<=0)
-        {
-            attacktimer = attackcooldown;
-
-            ChangeState(EnemyState.Attacking);
-        }
-        else if (player.position.x > transform.position.x && facingint == 1 ||
+        
+        if (player.position.x > transform.position.x && facingint == 1 ||
                 player.position.x < transform.position.x && facingint == -1)
         {
             Flip();
@@ -67,33 +70,38 @@ public class Enemy : MonoBehaviour
         facingint *= -1;
         transform.localScale = new Vector3(transform.localScale.x * -1, transform.localScale.y, transform.localScale.z);
     }
-    private void OnTriggerStay2D(Collider2D collision)
-    {
 
-        if (collision.gameObject.tag == "Player")
+
+    private void CheckForPlayer()
+    {
+        Collider2D[] hits = Physics2D.OverlapCircleAll(detectionPoint.position, detectrange, playerLayer);
+
+        if (hits.Length > 0)
         {
-            
-            if (player == null)
+            player = hits[0].transform;
+
+            if (Vector2.Distance(transform.position, player.position) <= range && attacktimer <= 0)
             {
-                player = collision.transform;
-            }
-            
-            ChangeState(EnemyState.Chasing);
-        }
-    }
-    private void OnTriggerExit2D(Collider2D collision)
-    {
-        if (collision.gameObject.tag == "Player")
-        {
+                attacktimer = attackcooldown;
 
+                ChangeState(EnemyState.Attacking);
+            }
+            else if (Vector2.Distance(transform.position, player.position) > range && enemystate!= EnemyState.Attacking )
+            {
+                ChangeState(EnemyState.Chasing);
+
+            }
+        }
+        else
+        {
             rb.linearVelocity = Vector2.zero;
-            
-            
             ChangeState(EnemyState.Idle);
+        
         }
     }
     
-    private void ChangeState(EnemyState newState)
+    
+    public void ChangeState(EnemyState newState)
     {
         if(enemystate== EnemyState.Idle)
         {
@@ -128,4 +136,5 @@ public enum EnemyState
     Idle,
     Chasing,
     Attacking,
+    Knockback,
 }

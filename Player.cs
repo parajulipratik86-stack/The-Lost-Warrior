@@ -1,6 +1,10 @@
+using System.Collections;
+using System.Runtime.CompilerServices;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
+using UnityEngine.XR;
 
 public class Player : MonoBehaviour
 {
@@ -11,9 +15,17 @@ public class Player : MonoBehaviour
     public Rigidbody2D rb;
     public Animator anim;
     public int facingdirection = 1;
+    private bool isKnockbacked;
+    public Player_Combact com;
 
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.X))
+        {
+            com.Attack();
+        }
+    }
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -23,25 +35,22 @@ public class Player : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-        isanim = false;
-        if (Input.GetKey(KeyCode.X))
+        if (isKnockbacked == false)
         {
-            isanim = true;
-            Playanim();
-        }
-        float horizontal = Input.GetAxis("Horizontal");
-        float vertical = Input.GetAxis("Vertical");
+            float horizontal = Input.GetAxis("Horizontal");
+            float vertical = Input.GetAxis("Vertical");
 
-        if(horizontal>0 && transform.localScale.x<0 ||
-            horizontal<0 && transform.localScale.x > 0)
-        {
-            facingdirection *= 1;
-            transform.localScale = new Vector3(transform.localScale.x * -1, transform.localScale.y, transform.localScale.z);
-            
+            if (horizontal > 0 && transform.localScale.x < 0 ||
+                horizontal < 0 && transform.localScale.x > 0)
+            {
+                facingdirection *= 1;
+                transform.localScale = new Vector3(transform.localScale.x * -1, transform.localScale.y, transform.localScale.z);
+
+            }
+            anim.SetFloat("horizontal", Mathf.Abs(horizontal));
+            anim.SetFloat("vertical", Mathf.Abs(vertical));
+            rb.linearVelocity = new Vector2(horizontal, vertical) * speed;
         }
-        anim.SetFloat("horizontal", Mathf.Abs(horizontal));
-        anim.SetFloat("vertical", Mathf.Abs(vertical));
-        rb.linearVelocity = new Vector2(horizontal, vertical)*speed;
 
     }
     private void OnCollisionEnter2D(Collision2D collision)
@@ -53,10 +62,22 @@ public class Player : MonoBehaviour
             rb.AddForce(direction * knockbackforce, ForceMode2D.Impulse);
         }
     }
-    private void Playanim()
+
+    
+
+    public void Knockback(Transform enemy,float force)
     {
-            if(isanim )
-            anim.SetFloat("att",1);
-        
+        isKnockbacked = true;
+        Vector2 direction = (transform.position - enemy.position).normalized;
+        rb.linearVelocity = direction*force;
+        StartCoroutine(KnockBAckCounter());
     }
+     IEnumerator KnockBAckCounter()
+    {
+        yield return new WaitForSeconds(0.5f);
+        rb.linearVelocity = Vector2.zero;
+        isKnockbacked = false;
+    }
+    
+    
 }
