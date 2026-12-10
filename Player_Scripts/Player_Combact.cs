@@ -6,14 +6,13 @@ public class Player_Combact : MonoBehaviour
 {
     public Animator anim;
     private float timer;
-    public int damage = 1;
-    public float knockbacktime = .3f;
-    public float stuntime = .3f;
+    
+    
 
     public float Cooldown;
-    public int knockbackforce = 10;
+    
     public Transform attackpoint;
-    public float attckrange = 1f;
+    
     public LayerMask enemylayer;
 
     private void Update()
@@ -36,14 +35,17 @@ public class Player_Combact : MonoBehaviour
     }
     public void DealDamage()
     {
-        Collider2D[] enemies = Physics2D.OverlapCircleAll(attackpoint.position, attckrange, enemylayer);
+        
+        Collider2D[] enemies = Physics2D.OverlapCircleAll(attackpoint.position, StatsSystem.Instance.attckrange, enemylayer);
         if (enemies.Length > 0)
         {
-            enemies[0].GetComponent<Enemy_Health>().ChangeHealth(-damage);
-            enemies[0].GetComponent<enemy_knockback>().KnockBack(transform,knockbackforce,knockbacktime,stuntime);
+            enemies[0].GetComponent<Enemy_Health>().ChangeHealth(-StatsSystem.Instance.damage);
+            enemies[0].GetComponent<enemy_knockback>().KnockBack(transform, StatsSystem.Instance.knockbackforce, StatsSystem.Instance.knockbacktime, StatsSystem.Instance.stuntime);
+            StatsSystem.Instance.damage += 1;
 
 
         }
+        
     }
 
     public void FinishedAttcking()

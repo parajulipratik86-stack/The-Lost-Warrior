@@ -10,8 +10,8 @@ public class Player : MonoBehaviour
 {
     
     public float knockbackforce = 5f;
-    public bool isanim=false;
-    public float speed = 5f;
+   
+    
     public Rigidbody2D rb;
     public Animator anim;
     public int facingdirection = 1;
@@ -21,7 +21,7 @@ public class Player : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.X))
+        if (Input.GetKeyDown(KeyCode.K))
         {
             com.Attack();
         }
@@ -49,7 +49,7 @@ public class Player : MonoBehaviour
             }
             anim.SetFloat("horizontal", Mathf.Abs(horizontal));
             anim.SetFloat("vertical", Mathf.Abs(vertical));
-            rb.linearVelocity = new Vector2(horizontal, vertical) * speed;
+            rb.linearVelocity = new Vector2(horizontal, vertical) * StatsSystem.Instance.speed;
         }
 
     }

@@ -3,21 +3,20 @@ using UnityEngine;
 
 public class PlayerHealth : MonoBehaviour
 {
-    public int currenthealth;
-    public int maxhealth;
+    
     public TMP_Text healthtext;
     public Animator healthanim;
     private void Start()
     {
-        healthtext.text= "HP:" + currenthealth+ "/" + maxhealth;
+        healthtext.text= "HP:" + StatsSystem.Instance.currenthealth+ "/" + StatsSystem.Instance.maxhealth;
     }
     public void ChangeHealth(int amount)
     {
-        currenthealth += amount;
+        StatsSystem.Instance.currenthealth += amount;
         healthanim.Play("TextUpdate");
-        healthtext.text = "HP:" + currenthealth + "/" + maxhealth;
+        healthtext.text = "HP:" + StatsSystem.Instance.currenthealth + "/" + StatsSystem.Instance.maxhealth;
 
-        if (currenthealth <= 0)
+        if (StatsSystem.Instance.currenthealth <= 0)
         {
 
             gameObject.SetActive(false);

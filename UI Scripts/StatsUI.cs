@@ -1,0 +1,53 @@
+using UnityEngine;
+using TMPro;
+
+public class StatsUI : MonoBehaviour
+{
+    public GameObject[] statslot;
+    public CanvasGroup statsCanvas;
+    private bool StatsOpen = false;
+
+    private void Start()
+    {
+        UpdateAllStats();
+    }
+
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.LeftShift))
+        {
+            UpdateAllStats();
+            if (StatsOpen)
+            {
+                Time.timeScale = 1;
+                statsCanvas.alpha = 0;
+                StatsOpen = false;
+            }
+            else
+            {
+                Time.timeScale = 0;
+                statsCanvas.alpha = 1;
+                StatsOpen = true;
+            }
+            
+
+        }
+    }
+
+    private void UpdateDamage()
+    {
+        statslot[0].GetComponentInChildren<TMP_Text>().text = "Damage: " + StatsSystem.Instance.damage;
+    }
+
+    private void UpdateSpeed()
+    {
+        statslot[1].GetComponentInChildren<TMP_Text>().text = "speed: " + StatsSystem.Instance.speed;
+    }
+
+    public void UpdateAllStats()
+    {
+        UpdateDamage();
+        UpdateSpeed();
+    }
+}
