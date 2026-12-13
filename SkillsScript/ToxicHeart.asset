@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: ToxicHeart
   m_EditorClassIdentifier: Assembly-CSharp::SkillSO
   skillname: ToxicHeart
-  maxlevel: 1
+  maxlevel: 2
   SkillIcon: {fileID: 6920829028273540874, guid: 207d0113d3a474e4889b09f385502f7b, type: 3}

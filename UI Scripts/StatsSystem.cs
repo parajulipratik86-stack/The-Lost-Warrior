@@ -1,8 +1,9 @@
 using UnityEngine;
-
+using TMPro;
 public class StatsSystem : MonoBehaviour
 {
     public static StatsSystem Instance;
+    public TMP_Text healthtext;
 
     [Header("Combat Stats")]
     public float knockbackforce = 5f;
@@ -22,5 +23,10 @@ public class StatsSystem : MonoBehaviour
     {
         if (Instance == null) Instance = this;
         else Destroy(gameObject);
+    }
+    public void UpdateMaxHealth(int amount)
+    {
+        maxhealth += amount;
+        healthtext.text ="HP: "+ currenthealth + "/" + maxhealth;
     }
 }

@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using System;
 
 public class ExpManager : MonoBehaviour
 {
@@ -10,6 +11,9 @@ public class ExpManager : MonoBehaviour
     private float expmult = 1.5f;
     public Slider expslider;
     public TMP_Text leveltext;
+
+    public static event Action<int> OnLevelUp;
+
 
     private void Update()
     {
@@ -41,9 +45,11 @@ public class ExpManager : MonoBehaviour
     }
     private void LevelUp()
     {
+
         level++;
         currentexp -= exptolevel;
         exptolevel = Mathf.RoundToInt(exptolevel * expmult);
+        OnLevelUp?.Invoke(1);
     }
     public void UpdateExp()
     {

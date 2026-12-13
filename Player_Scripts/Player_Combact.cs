@@ -41,7 +41,7 @@ public class Player_Combact : MonoBehaviour
         {
             enemies[0].GetComponent<Enemy_Health>().ChangeHealth(-StatsSystem.Instance.damage);
             enemies[0].GetComponent<enemy_knockback>().KnockBack(transform, StatsSystem.Instance.knockbackforce, StatsSystem.Instance.knockbacktime, StatsSystem.Instance.stuntime);
-            StatsSystem.Instance.damage += 1;
+            
 
 
         }

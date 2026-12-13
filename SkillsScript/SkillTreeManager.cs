@@ -29,11 +29,14 @@ public class SkillTreeManager : MonoBehaviour
     {
         SkillSlot.OnAbilityPointSpent += HandleAbilityPointsSpent;
         SkillSlot.OnSkillsUnlocked += HandleSkillsUnlocked;
+        ExpManager.OnLevelUp += UpdateAvailablePoints;
     }
     private void OnDisable()
     {
         SkillSlot.OnAbilityPointSpent -= HandleAbilityPointsSpent;
         SkillSlot.OnSkillsUnlocked -= HandleSkillsUnlocked;
+        ExpManager.OnLevelUp -= UpdateAvailablePoints;
+
     }
 
     public void UpdateAvailablePoints(int amount)

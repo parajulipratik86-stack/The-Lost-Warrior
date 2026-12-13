@@ -6,6 +6,7 @@ public class StatsUI : MonoBehaviour
     public GameObject[] statslot;
     public CanvasGroup statsCanvas;
     private bool StatsOpen = false;
+    public Panel pan;
 
     private void Start()
     {
@@ -15,7 +16,7 @@ public class StatsUI : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.LeftShift))
+        if (Input.GetKeyDown(KeyCode.Alpha1)&& pan.panel.alpha==0)
         {
             UpdateAllStats();
             if (StatsOpen)
