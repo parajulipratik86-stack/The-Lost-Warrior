@@ -57,7 +57,7 @@ public class SkillSlot : MonoBehaviour
         {
             currentlevel++;
             OnAbilityPointSpent?.Invoke(this);
-            if (currentlevel >= skillso.maxlevel)
+            if (currentlevel >= skillso.maxlevel) 
             {
                 OnSkillsUnlocked?.Invoke(this);
             }
