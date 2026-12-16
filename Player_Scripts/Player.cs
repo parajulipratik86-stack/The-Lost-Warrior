@@ -14,14 +14,14 @@ public class Player : MonoBehaviour
     
     public Rigidbody2D rb;
     public Animator anim;
-    public int facingdirection = 1;
+    
     private bool isKnockbacked;
     public Player_Combact com;
-
+    public bool shoot;
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.K))
+        if (Input.GetKeyDown(KeyCode.X))
         {
             com.Attack();
         }
@@ -35,7 +35,11 @@ public class Player : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-        if (isKnockbacked == false)
+        if (shoot)
+        {
+            rb.linearVelocity = Vector2.zero;
+        }
+        else if (isKnockbacked == false)
         {
             float horizontal = Input.GetAxis("Horizontal");
             float vertical = Input.GetAxis("Vertical");
@@ -43,7 +47,8 @@ public class Player : MonoBehaviour
             if (horizontal > 0 && transform.localScale.x < 0 ||
                 horizontal < 0 && transform.localScale.x > 0)
             {
-                facingdirection *= 1;
+
+                StatsSystem.Instance.facingdirection *= 1;
                 transform.localScale = new Vector3(transform.localScale.x * -1, transform.localScale.y, transform.localScale.z);
 
             }

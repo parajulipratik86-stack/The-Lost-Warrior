@@ -14,6 +14,7 @@ public class StatsSystem : MonoBehaviour
 
     [Header("Movement")]
     public float speed = 5f;
+    public int facingdirection = 1;
 
     [Header("Health stats")]
     public int currenthealth;

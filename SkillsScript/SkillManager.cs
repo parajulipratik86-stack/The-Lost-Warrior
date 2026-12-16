@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class SkillManager : MonoBehaviour
 {
+    public bool isbow = false;
     private void OnEnable()
     {
         SkillSlot.OnAbilityPointSpent += HandleAbilityPointsSpent;
