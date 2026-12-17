@@ -21,7 +21,7 @@ public class Player : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.X))
+        if (Input.GetKeyDown(KeyCode.K))
         {
             com.Attack();
         }
@@ -32,7 +32,7 @@ public class Player : MonoBehaviour
         anim = GetComponent<Animator>();
     }
 
-    // Update is called once per frame
+    
     void FixedUpdate()
     {
         if (shoot)
@@ -43,9 +43,19 @@ public class Player : MonoBehaviour
         {
             float horizontal = Input.GetAxis("Horizontal");
             float vertical = Input.GetAxis("Vertical");
+            float hori = Input.GetAxisRaw("aim1");
+            float veri = Input.GetAxisRaw("aim2");
 
             if (horizontal > 0 && transform.localScale.x < 0 ||
                 horizontal < 0 && transform.localScale.x > 0)
+            {
+
+                StatsSystem.Instance.facingdirection *= 1;
+                transform.localScale = new Vector3(transform.localScale.x * -1, transform.localScale.y, transform.localScale.z);
+
+            }
+            if (hori > 0 && transform.localScale.x < 0 ||
+                hori < 0 && transform.localScale.x > 0)
             {
 
                 StatsSystem.Instance.facingdirection *= 1;

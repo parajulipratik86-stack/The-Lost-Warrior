@@ -30,4 +30,9 @@ public class StatsSystem : MonoBehaviour
         maxhealth += amount;
         healthtext.text ="HP: "+ currenthealth + "/" + maxhealth;
     }
+    public void UpdateHealth(int amount)
+    {
+        currenthealth += amount;
+        healthtext.text = "HP: " + currenthealth + "/" + maxhealth;
+    }
 }
