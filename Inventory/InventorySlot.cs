@@ -27,9 +27,18 @@ public class InventorySlot : MonoBehaviour,IPointerClickHandler
         {
             if (eventData.button == PointerEventData.InputButton.Left)
             {
+                if (itemSO.currenthealth > 0 && StatsSystem.Instance.currenthealth >= StatsSystem.Instance.maxhealth)
+                    return;
                 inven.UseItem(this);
             }
-            if (inven == null)
+
+            else if (eventData.button == PointerEventData.InputButton.Right)
+            {
+                inven.DropItem(this);
+            }
+
+
+                if (inven == null)
             {
                 Debug.Log("Null");
             }

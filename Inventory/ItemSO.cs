@@ -7,6 +7,7 @@ public class ItemSo : ScriptableObject
     public Sprite icon;
 
     public bool isGold;
+    public int stackSize = 10;
     [Header("Stats")]
     public int currenthealth;
     public int maxhealth;

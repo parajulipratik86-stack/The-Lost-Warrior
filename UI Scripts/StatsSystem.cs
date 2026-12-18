@@ -33,6 +33,15 @@ public class StatsSystem : MonoBehaviour
     public void UpdateHealth(int amount)
     {
         currenthealth += amount;
+        if (currenthealth >= maxhealth)
+        {
+            currenthealth = maxhealth;
+        }
         healthtext.text = "HP: " + currenthealth + "/" + maxhealth;
+    }
+    public void UpdateSpeed(int amount)
+    {
+        speed+= amount;
+        
     }
 }

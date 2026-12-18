@@ -16,7 +16,8 @@ MonoBehaviour:
   description: 
   icon: {fileID: 8793915729297761979, guid: 942b1343916a5a14e8e459bdaaa638e9, type: 3}
   isGold: 0
-  currenthealth: 0
+  stackSize: 10
+  currenthealth: 5
   maxhealth: 0
   speed: 0
   damage: 0

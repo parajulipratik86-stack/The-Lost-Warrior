@@ -13,6 +13,10 @@ public class USEITEM : MonoBehaviour
         {
             StatsSystem.Instance.UpdateMaxHealth(itemSO.maxhealth);
         }
+        if (itemSO.speed > 0)
+        {
+            StatsSystem.Instance.UpdateSpeed(itemSO.speed);
+        }
         if (itemSO.duration > 0)
         {
             StartCoroutine(EffectTimer(itemSO, itemSO.duration));
@@ -29,6 +33,10 @@ public class USEITEM : MonoBehaviour
         if (itemSO.maxhealth > 0)
         {
             StatsSystem.Instance.UpdateMaxHealth(-itemSO.maxhealth);
+        }
+        if (itemSO.speed > 0)
+        {
+            StatsSystem.Instance.UpdateSpeed(-itemSO.speed);
         }
     }
 }

@@ -10,6 +10,8 @@ public class Inventory_Manager : MonoBehaviour
     public TMP_Text goldtext;
     public InventorySlot[] itemslots;
     public USEITEM useItem;
+    public GameObject lootprefab;
+    public Transform player;
     
 
     private void Start()
@@ -38,12 +40,26 @@ public class Inventory_Manager : MonoBehaviour
             goldtext.text = gold.ToString();
             return;
         }
-        else
+
+        foreach (var slot in itemslots)
         {
-            foreach (var slot in itemslots)
+            if (slot.itemSO == itemSO && slot.quantity < itemSO.stackSize)
+            {
+                int availablespace = itemSO.stackSize - slot.quantity;
+                int amountToAdd = Mathf.Min(availablespace, quantity);
+                slot.quantity += amountToAdd;
+                quantity -= amountToAdd;
+                slot.UpdateUI();
+                if (quantity <= 0)
+                    return;
+            }
+        }
+
+        foreach (var slot in itemslots)
             {
                 if (slot.itemSO == null)
                 {
+                int amountToAdd = Mathf.Min(itemSO.stackSize ,quantity);
                     slot.itemSO = itemSO;
                     slot.quantity = quantity;
                     slot.UpdateUI();
@@ -51,8 +67,19 @@ public class Inventory_Manager : MonoBehaviour
                 }
                 
             }
-            
+        if (quantity > 0)
+        {
+            DropLoot(itemSO, quantity);
         }
+            
+        
+
+    }
+
+    public void DropLoot(ItemSo itemSO,int quantity)
+    {
+        Loot loot= Instantiate(lootprefab, player.position, Quaternion.identity).GetComponent<Loot>();
+        loot.Initz(itemSO,quantity);
 
     }
 
@@ -68,6 +95,17 @@ public class Inventory_Manager : MonoBehaviour
             }
             slot.UpdateUI();
         }
+    }
+
+    public void DropItem(InventorySlot slot)
+    {
+        DropLoot(slot.itemSO, 1);
+        slot.quantity--;
+        if (slot.quantity <= 0)
+        {
+            slot.itemSO = null;
+        }
+        slot.UpdateUI();
     }
 
     
