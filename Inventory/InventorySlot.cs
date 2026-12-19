@@ -11,6 +11,7 @@ public class InventorySlot : MonoBehaviour,IPointerClickHandler
     public Image icon;
     public TMP_Text quantitytext;
     private Inventory_Manager inven;
+    public static ShopManager shopActive;
 
     private void Start()
     {
@@ -21,15 +22,39 @@ public class InventorySlot : MonoBehaviour,IPointerClickHandler
         }
     }
 
+    private void OnEnable()
+    {
+        ShopManager.OnShopStateChanged += HandleShop;
+    }
+
+    private void OnDisable()
+    {
+        ShopManager.OnShopStateChanged -= HandleShop;
+    }
+
+    public void HandleShop(ShopManager shopman, bool isOpen)
+    {
+        shopActive = isOpen ? shopman : null;
+    }
+
     public void OnPointerClick(PointerEventData eventData)
     {
         if (quantity > 0)
         {
             if (eventData.button == PointerEventData.InputButton.Left)
             {
-                if (itemSO.currenthealth > 0 && StatsSystem.Instance.currenthealth >= StatsSystem.Instance.maxhealth)
-                    return;
-                inven.UseItem(this);
+                if (shopActive != null)
+                {
+                    shopActive.Sell(itemSO);
+                    quantity--;
+                    UpdateUI();
+                }
+                else
+                {
+                    if (itemSO.currenthealth > 0 && StatsSystem.Instance.currenthealth >= StatsSystem.Instance.maxhealth)
+                        return;
+                    inven.UseItem(this);
+                }
             }
 
             else if (eventData.button == PointerEventData.InputButton.Right)
@@ -47,6 +72,10 @@ public class InventorySlot : MonoBehaviour,IPointerClickHandler
 
     public void UpdateUI()
     {
+        if (quantity<0)
+        {
+            itemSO = null;
+        }
         if (itemSO != null)
         {
             icon.sprite = itemSO.icon;
