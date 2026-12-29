@@ -72,7 +72,7 @@ public class InventorySlot : MonoBehaviour,IPointerClickHandler
 
     public void UpdateUI()
     {
-        if (quantity<0)
+        if (quantity<=0)
         {
             itemSO = null;
         }
