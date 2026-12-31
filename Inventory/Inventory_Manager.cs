@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-using static UnityEditor.Timeline.Actions.MenuPriority;
+
 
 public class Inventory_Manager : MonoBehaviour
 {
