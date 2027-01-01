@@ -5,18 +5,14 @@ using System;
 
 public class ShopManager : MonoBehaviour
 {
-    public static event Action<ShopManager, bool> OnShopStateChanged;
-   [SerializeField] private List<ShopItems> shopItems;
-   [SerializeField] private ShopSlot[] slots;
+   
+    
+    [SerializeField] private ShopSlot[] slots;
    [SerializeField] private Inventory_Manager inven;
 
-    private void Start()
-    {
-        ArrangeShopItems();
-        OnShopStateChanged?.Invoke(this, true);
-    }
+   
 
-    public void ArrangeShopItems()
+    public void ArrangeShopItems(List<ShopItems> shopItems)
     {
         for (int i = 0; i < shopItems.Count && i<slots.Length; i++)
         {

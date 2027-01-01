@@ -1,11 +1,19 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class ShopKeeper : MonoBehaviour
 {
+    public static ShopKeeper currenshopkeeper;
     public Animator anim;
     private bool playerinrange;
     public CanvasGroup Shop;
     private bool isopen;
+    public ShopManager shopman;
+    [SerializeField] private List<ShopItems> shopItems;
+    [SerializeField] private List<ShopItems> shopWeapons;
+    [SerializeField] private List<ShopItems> shopArmour;
+    public static event Action<ShopManager, bool> OnShopStateChanged;
 
     private void Update()
     {
@@ -18,14 +26,19 @@ public class ShopKeeper : MonoBehaviour
                     isopen = true;
                     Time.timeScale = 0;
                     Shop.alpha = 1;
+                    OnShopStateChanged?.Invoke(shopman, true);
+                    currenshopkeeper = this;
                     Shop.blocksRaycasts = true;
                     Shop.interactable = true;
+                    OpenItemShop();
                 }
                 else
                 {
                     Time.timeScale = 1;
                     isopen = false;
                     Shop.alpha = 0;
+                    OnShopStateChanged?.Invoke(shopman, false);
+                    currenshopkeeper = null;
                     Shop.blocksRaycasts = false;
                     Shop.interactable = false;
                 }
@@ -33,6 +46,21 @@ public class ShopKeeper : MonoBehaviour
         }
         
     }
+
+    public void OpenItemShop()
+    {
+        shopman.ArrangeShopItems(shopItems);
+    }
+    public void OpenWeaponShop()
+    {
+        shopman.ArrangeShopItems(shopWeapons);
+    }
+    public void OpenArmourShop()
+    {
+        shopman.ArrangeShopItems(shopArmour);
+    }
+
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))

@@ -24,12 +24,12 @@ public class InventorySlot : MonoBehaviour,IPointerClickHandler
 
     private void OnEnable()
     {
-        ShopManager.OnShopStateChanged += HandleShop;
+        ShopKeeper.OnShopStateChanged += HandleShop;
     }
 
     private void OnDisable()
     {
-        ShopManager.OnShopStateChanged -= HandleShop;
+        ShopKeeper.OnShopStateChanged -= HandleShop;
     }
 
     public void HandleShop(ShopManager shopman, bool isOpen)
